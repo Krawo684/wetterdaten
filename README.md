@@ -1,7 +1,7 @@
 # Wetterdaten für Deutschland (Regionsmittel)
 
 Wetterprognosen und Reanalyse für Deutschland (plus 50 km Rand), als Regionsmittel in Parquet.
-GFS, ICON-EU und ERA5 folgen in den nächsten Commits. Fester, einmaliger Stand bis einschließlich **31.10.2026**; das Repo wird nicht aktualisiert.
+ERA5 folgt im nächsten Commit. Fester, einmaliger Stand bis einschließlich **31.10.2026**; das Repo wird nicht aktualisiert.
 
 | Ordner | Inhalt | Läufe (UTC) | Zeitraum |
 |---|---|---|---|
@@ -24,7 +24,8 @@ Je Monat eine Datei `YYYY-MM.parquet` (Monat des Laufstarts, bei ERA5 des Wetter
   **endet**. Beim Schritt 0 fehlt der Wert.
 - IFS-Statistik: Endungen `_ctrl`, `_mean`, `_std`. Bei den Varianten steht die Nummer in `member`.
 
-Schrittweite: IFS 3 h (nach 144 h: 6 h), GFS 1 h (nach 120 h: 3 h), ICON-EU 1 h (nach 78 h: 3 h).
+Reichweite und Schrittweite: IFS bis 192 h, alle 3 h (nach 144 h: 6 h); GFS bis 192 h, stündlich (nach 120 h: 3 h);
+ICON-EU bis 120 h, stündlich (nach 78 h: 3 h).
 
 ## Benutzen
 
