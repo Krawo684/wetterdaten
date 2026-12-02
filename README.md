@@ -1,7 +1,7 @@
 # Wetterdaten für Deutschland (Regionsmittel)
 
 Wetterprognosen und Reanalyse für Deutschland (plus 50 km Rand), als Regionsmittel in Parquet.
-ERA5 folgt im nächsten Commit. Fester, einmaliger Stand bis einschließlich **31.10.2026**; das Repo wird nicht aktualisiert.
+Fester, einmaliger Stand bis einschließlich **31.10.2026**; das Repo wird nicht aktualisiert.
 
 | Ordner | Inhalt | Läufe (UTC) | Zeitraum |
 |---|---|---|---|
@@ -42,6 +42,7 @@ de = df[df.c == 1]                                    # Deutschlandmittel
   Prognosezeitpunkt schon da waren.
 - **ERA5 ist kein Prognosewetter.** Es liegt erst Tage später vor und eignet sich nur als Vergleich oder als
   Referenz mit perfektem Wetter, nicht als Eingang einer echten Prognose.
+- ERA5 liegt im Ausschnitt 47–56 °N; die südlichste Gitterreihe (46,75 °N) nimmt den nächsten ERA5-Punkt bei 47 °N.
 - IFS-Variante 0 ist bis 2026-05-12 der Kontrolllauf, danach der Hauptlauf.
 - Einzelne IFS-Läufe haben leere Strahlungswerte an wenigen Gitterpunkten; sie sind beim Mitteln ausgelassen.
 
