@@ -9,6 +9,8 @@ Fester, einmaliger Stand bis einschließlich **31.10.2026**; das Repo wird nicht
 | `data/ifs_ens_members` | dasselbe, alle 51 Varianten einzeln (nur 1 und 5 Regionen) | 00 | ab 2024-04 |
 | `data/gfs` | NOAA GFS | 00 | ab 2024-04 |
 | `data/icon_eu` | DWD ICON-EU | 00, 06 | ab 2026-02 |
+| `data/icon_d2` | DWD ICON-D2 (Wind 10 m, Strahlung direkt/diffus); bis 2026-06 drei Läufe am Tag, danach alle acht | 00–21, alle 3 h | ab 2025-07-27 |
+| `data/mosmix` | DWD MOSMIX_L (Stationsprognose), gemittelt auf 1 und 5 Regionen; eine Datei je Prognosezeitpunkt, siehe unten | 03 | ab 2026-05-14 |
 | `data/era5` | ERA5-Reanalyse (tatsächliches Wetter) | stündlich | ab 2023-01 |
 
 Je Monat eine Datei `YYYY-MM.parquet` (Monat des Laufstarts, bei ERA5 des Wetters).
@@ -26,6 +28,14 @@ Je Monat eine Datei `YYYY-MM.parquet` (Monat des Laufstarts, bei ERA5 des Wetter
 
 Reichweite und Schrittweite: IFS bis 192 h, alle 3 h (nach 144 h: 6 h); GFS bis 192 h, stündlich (nach 120 h: 3 h);
 ICON-EU bis 120 h, stündlich (nach 78 h: 3 h).
+
+ICON-D2: Wind steht stündlich, Strahlung viertelstündlich, beide in einer Tabelle; die jeweils anderen Zeilen sind leer.
+ICON-D2-Strahlung ist das Mittel über die Viertelstunde, die bei `valid_time` **beginnt**.
+
+**MOSMIX** hat ein anderes Format: breite Tabelle je Prognosezeitpunkt (`mosmix_D-7`, `mosmix_D-3`, `mosmix_D-1_11`),
+eine Zeile je Viertelstunde des Liefertags. `as_of` ist der Prognosezeitpunkt (UTC), benutzt ist der jüngste
+03-UTC-Lauf, der dann fertig war (`mosmix_run_age_h`). Spalten `mosmix_<größe>_c<anzahl>_<region>`; `_error` sind die
+Fehlerschätzer des DWD. Kein Wind in 100 m, kein Winter (Beginn Mai 2026).
 
 ## Benutzen
 
